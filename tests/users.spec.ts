@@ -26,10 +26,10 @@ function generate_random_name_email(length = 4) {
   }
   return result;
 }
+//test.describe('002-All tests in this suite', { tag: '@regression' }, () => {
 
-test.describe('All tests in this suite', { tag: '@regression' }, () => {
-
-test('New Consultants', async ({ page }) => {
+  
+test('002-New Consultants', async ({ page }) => {
   await page.goto(EnvConfig.baseURL)
   await page.waitForLoadState("networkidle")
 
@@ -62,7 +62,7 @@ test('New Consultants', async ({ page }) => {
     await page.keyboard.press('Escape');
 })
 
-test('Experts', async ({ page }) => {
+test('003-Experts', async ({ page }) => {
   await page.goto(EnvConfig.baseURL)
   await page.waitForLoadState("networkidle")
 
@@ -106,7 +106,7 @@ test('Experts', async ({ page }) => {
     await page.keyboard.press('Escape');
 })
 
-test('Law Firms', async ({ page }) => {
+test('004-Law Firms', async ({ page }) => {
   await page.goto(EnvConfig.baseURL)
   await page.waitForLoadState("networkidle")
 
@@ -150,7 +150,7 @@ test('Law Firms', async ({ page }) => {
     await page.keyboard.press('Escape');
 })
 
-test('Support Staff', async ({ page }) => {
+test('005-Support Staff', async ({ page }) => {
     await page.goto(EnvConfig.baseURL)
     await page.waitForLoadState("networkidle")
 
@@ -186,7 +186,7 @@ test('Support Staff', async ({ page }) => {
     await page.keyboard.press('Escape');
   })
 
-  test('Attorneys', async ({ page }) => {
+  test('006-Attorneys', async ({ page }) => {
     await page.goto(EnvConfig.baseURL)
     await page.waitForLoadState("networkidle")
 
@@ -233,4 +233,3 @@ test('Support Staff', async ({ page }) => {
     await page.keyboard.press('Escape');
   })
 
-})
