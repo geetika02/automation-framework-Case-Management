@@ -26,10 +26,10 @@ function generate_random_name_email(length = 4) {
   }
   return result;
 }
+//test.describe('002-All tests in this suite', { tag: '@regression' }, () => {
 
-test.describe('All tests in this suite', { tag: '@regression' }, () => {
-
-test('New Consultants', async ({ page }) => {
+  
+test('002-New Consultants', async ({ page }) => {
   await page.goto(EnvConfig.baseURL)
   await page.waitForLoadState("networkidle")
 
@@ -62,7 +62,7 @@ test('New Consultants', async ({ page }) => {
     await page.keyboard.press('Escape');
 })
 
-test('Experts', async ({ page }) => {
+test('003-Experts', async ({ page }) => {
   await page.goto(EnvConfig.baseURL)
   await page.waitForLoadState("networkidle")
 
@@ -82,17 +82,17 @@ test('Experts', async ({ page }) => {
 
     //Expert Rate to be entered for not billed
     await page.locator(UserLocators.expert.rateSection).click();
-    await page.locator(UserLocators.expert.rate0Name).fill("Process Record")
-    await page.locator(UserLocators.expert.rate0Code).fill(generate_random_name(2));
-    await page.locator(UserLocators.expert.rate0Period).selectOption("not billed")
+    await page.locator(UserLocators.expert.rate0Name).fill("Progress Report")
+    await page.locator(UserLocators.expert.rate0Code).fill("PR");
+    await page.locator(UserLocators.expert.rate0Period).selectOption("per hour")
     await page.locator(UserLocators.expert.rate0Currency).fill("100");
 
     //Expert Rate to be entered for flat fee
     await page.waitForTimeout(1000)
     await page.locator(UserLocators.expert.rateSection).click();
     //await page.locator(UserLocators.expert.addRateLabel).click();
-    await page.locator(UserLocators.expert.rate1Name).fill(generate_random_name(4));
-    await page.locator(UserLocators.expert.rate1Code).fill(generate_random_name(2));
+    await page.locator(UserLocators.expert.rate1Name).fill("Travel");
+    await page.locator(UserLocators.expert.rate1Code).fill("TRVL");
     await page.locator(UserLocators.expert.rate1Period).selectOption("flat fee")
     await page.locator(UserLocators.expert.rate1Currency).fill("500");
 
@@ -106,7 +106,7 @@ test('Experts', async ({ page }) => {
     await page.keyboard.press('Escape');
 })
 
-test('Law Firms', async ({ page }) => {
+test('004-Law Firms', async ({ page }) => {
   await page.goto(EnvConfig.baseURL)
   await page.waitForLoadState("networkidle")
 
@@ -150,7 +150,7 @@ test('Law Firms', async ({ page }) => {
     await page.keyboard.press('Escape');
 })
 
-test('Support Staff', async ({ page }) => {
+test('005-Support Staff', async ({ page }) => {
     await page.goto(EnvConfig.baseURL)
     await page.waitForLoadState("networkidle")
 
@@ -186,7 +186,7 @@ test('Support Staff', async ({ page }) => {
     await page.keyboard.press('Escape');
   })
 
-  test('Attorneys', async ({ page }) => {
+  test('006-Attorneys', async ({ page }) => {
     await page.goto(EnvConfig.baseURL)
     await page.waitForLoadState("networkidle")
 
@@ -233,4 +233,3 @@ test('Support Staff', async ({ page }) => {
     await page.keyboard.press('Escape');
   })
 
-})

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { EnvConfig } from '../config/EnvConfig';
 
-test('Login to CM Site', { tag: '@smoke' }, async ({ page }) => {
+test('001-Login to CM Site', { tag: '@smoke' }, async ({ page }) => {
   test.setTimeout(60000)
 
   await page.goto(EnvConfig.baseURL)
